@@ -1,0 +1,12 @@
+[project]
+name = "cathar-heretic"
+version = "0.0.1"
+description = "Heretic on/off: extract an abliteration as a switchable low-rank delta, no full-model download"
+requires-python = ">=3.10"
+dependencies = ["numpy", "safetensors"]
+[project.optional-dependencies]
+mlx = ["mlx", "mlx-vlm"]          # macOS, Apple Silicon only
+torch = ["torch", "transformers"] # Linux, Windows, macOS (CUDA/CPU/MPS)
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
