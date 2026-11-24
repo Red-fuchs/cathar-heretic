@@ -37,3 +37,11 @@ macOS: `pip install -e .[mlx]`, then `from cathar_heretic import apply; apply.in
 Code: MIT (this repo does not contain or copy Heretic code, only uses its published weights).
 
 Not affiliated with p-e-w, Google, or any model author. Check the licenses of the base and Heretic models before redistributing a delta.
+
+## Inkling-2-Mini (mlx-lm PR #2086)
+`cathar_heretic.inkling` loads a published rank-1 abliteration LoRA (GGUF, F32) and applies it as a live dial on an mlx-lm Inkling-2-Mini model: `o_proj` (24 layers), the routed experts' `down_proj` (per-expert rank-1, added before the routing-weight combine) and the input embedding. No requantization, quantized weights stay untouched.
+```
+from cathar_heretic import inkling as I
+I.install(model, "Inkling-2-Mini-Uncensored-LoRA.gguf"); I.dial(1.0)   # dial(0) = exact original path
+```
+Checked on 48 reasoning tasks (44/48 at s = 0, 0.5 and 1.0) and German prompts; costs about 9 % prefill, ~0 decode. Unit tests: `PYTHONPATH=. python tests/test_inkling.py`.
