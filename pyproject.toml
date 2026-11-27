@@ -7,6 +7,10 @@ dependencies = ["numpy", "safetensors"]
 [project.optional-dependencies]
 mlx = ["mlx", "mlx-vlm"]          # macOS, Apple Silicon only
 torch = ["torch", "transformers"] # Linux, Windows, macOS (CUDA/CPU/MPS)
+[project.scripts]
+cathar-heretic = "cathar_heretic.__main__:run"
+[tool.setuptools]
+packages = ["cathar_heretic"]
 [build-system]
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"

@@ -1,5 +1,8 @@
 __pycache__/
 *.egg-info/
-delta/
-peft/
+/delta/
+/peft/
 .DS_Store
+/deltas/
+NOTES*.md
+/tests/run_inkling_*.py

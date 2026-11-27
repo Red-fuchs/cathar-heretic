@@ -1,0 +1,15 @@
+# Compatibility
+
+TESTED = run by the author. DOCUMENTED-NOT-TESTED = commands follow upstream docs, never run here. NOT SUPPORTED = no known path.
+
+| Engine | macOS | Linux | Windows | Status | Who tested |
+|---|---|---|---|---|---|
+| mlx-vlm (adapter via LoRA wrapper) | yes | n/a | n/a | TESTED (examples/e4b_verify_mlx.py logic, Apple Silicon) | author |
+| transformers + PEFT | - | - | - | DOCUMENTED-NOT-TESTED (tiny-random smoke test is skipped: no env had peft with Gemma-4) | nobody |
+| llama.cpp (GGUF LoRA) | - | - | - | DOCUMENTED-NOT-TESTED | nobody |
+| vLLM | n/a | - | n/a | DOCUMENTED-NOT-TESTED, no runtime dial | nobody |
+| Ollama | - | - | - | NOT SUPPORTED (no verified Gemma-4 LoRA path) | nobody |
+| LM Studio | - | - | - | NOT SUPPORTED / unverified | nobody |
+
+Exporter (`cathar_heretic.export`): unit-tested with synthetic tensors of the real shapes (pytest, 8 pass / 1 skip on macOS). CI workflow for Linux/Windows/macOS is written but has not been run.
+Exporter output matches the byte content of the previously verified MLX adapter.

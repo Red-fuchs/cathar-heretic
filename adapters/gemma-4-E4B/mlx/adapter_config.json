@@ -1,0 +1,16 @@
+{
+ "fine_tune_type": "lora",
+ "num_layers": 24,
+ "rank": 4,
+ "scale": 1.0,
+ "dropout": 0.0,
+ "lora_parameters": {
+  "rank": 4,
+  "scale": 1.0,
+  "dropout": 0.0,
+  "keys": [
+   "self_attn.o_proj"
+  ]
+ },
+ "note": "cathar-heretic delta; zero-delta layers omitted on purpose"
+}

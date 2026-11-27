@@ -1,0 +1,5 @@
+Low-rank delta (rank 4, self_attn.o_proj, layers 18,19,21-35) = weights of
+llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic minus google/gemma-4-E4B-it.
+Both source models: Apache License 2.0 (Google DeepMind Gemma 4; derivative by llmfan46 made with p-e-w/heretic).
+This adapter is licensed under the Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+Changes: difference of bf16 tensors, truncated SVD to rank 4, stored as float32.
