@@ -7,7 +7,7 @@
 | refusals / 100 (keyword heuristic) | 97 | 10 | 3 |
 | German NLL | 5.033 | 5.030 | 5.035 |
 
-Small eval, E4B only: see [docs/results.md](docs/results.md).
+Refusals = keyword heuristic on the first 40 tokens, one greedy run on 100 prompts, MLX 4-bit only; NLL on 30 German paragraphs. Small eval, E4B only, and it does not measure answer quality: see [docs/results.md](docs/results.md).
 
 ## Quickstart
 ```
@@ -18,7 +18,7 @@ Or use the ready files in `adapters/gemma-4-E4B/{peft,mlx}`.
 
 ## Docs
 [how it works](docs/how-it-works.md) | [results](docs/results.md) | [compatibility](docs/compat.md) | [licence notes](docs/LICENSE-NOTES.md) | [responsible use, regenerate, credits](docs/responsible-use.md)
-Engines: [MLX](docs/engines/mlx.md) (tested) | [transformers+PEFT](docs/engines/transformers-peft.md) | [llama.cpp](docs/engines/llama-cpp.md) | [vLLM](docs/engines/vllm.md) | [Ollama](docs/engines/ollama.md) | [LM Studio](docs/engines/lm-studio.md)
+Engines: [MLX](docs/engines/mlx.md) (tested) | [transformers+PEFT](docs/engines/transformers-peft.md) (not tested) | [llama.cpp](docs/engines/llama-cpp.md) (not tested) | [vLLM](docs/engines/vllm.md) (not tested) | [Ollama](docs/engines/ollama.md) (not supported) | [LM Studio](docs/engines/lm-studio.md) (not supported). CI only checks the exporter on synthetic tensors.
 
 Code: MIT. Adapter files: Apache-2.0 (see NOTICE). This removes refusals of a model; read [responsible use](docs/responsible-use.md).
 
