@@ -11,5 +11,5 @@ TESTED = run by the author. DOCUMENTED-NOT-TESTED = commands follow upstream doc
 | Ollama | - | - | - | NOT SUPPORTED (no verified Gemma-4 LoRA path) | nobody |
 | LM Studio | - | - | - | NOT SUPPORTED / unverified | nobody |
 
-Exporter (`cathar_heretic.export`): unit-tested with synthetic tensors of the real shapes (pytest, 8 pass / 1 skip on macOS). CI workflow for Linux/Windows/macOS is written but has not been run.
+Exporter (`cathar_heretic.export`): unit-tested with synthetic tensors of the real shapes (pytest, 8 pass / 1 skip on macOS). The GitHub Actions workflow ran the exporter unit tests on ubuntu, windows and macos with Python 3.10, 3.11 and 3.12 (9 jobs, all green). This covers only the exporter's file handling and tensor layout, not loading the adapter in a Windows or Linux inference engine.
 Exporter output matches the byte content of the previously verified MLX adapter.
